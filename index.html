@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Спарк Сфир Технолоджис — инженерные решения для промышленности и бизнеса в Казахстане. Автоматизация, системная интеграция, промышленный IoT." />
+  <meta name="keywords" content="Спарк Сфир, автоматизация, Казахстан, промышленность, engineering, B2B" />
+  <meta property="og:title" content="Спарк Сфир Технолоджис" />
+  <meta property="og:description" content="Инженерные решения для промышленности Казахстана" />
+  <meta property="og:type" content="website" />
+  <title>Спарк Сфир Технолоджис</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+
+  <!-- Lenis CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.min.js"></script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ═══════════════════════════════════════ HEADER ═══════════════════════════════════════ -->
+  <header class="header" id="header">
+    <div class="header__inner container">
+
+      <!-- Logo -->
+      <a href="#hero" class="logo nav-link" aria-label="Спарк Сфир Технолоджис">
+        <svg class="logo__hex" width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="19,2 35,11 35,27 19,36 3,27 3,11" fill="none" stroke="#22c55e" stroke-width="1.5"/>
+          <polygon points="19,8 30,14.5 30,23.5 19,30 8,23.5 8,14.5" fill="rgba(34,197,94,0.08)" stroke="#22c55e" stroke-width="0.8"/>
+          <path d="M15 15 L19 12 L23 15 L23 23 L19 26 L15 23 Z" fill="#22c55e" opacity="0.9"/>
+          <path d="M17 17 L19 15.5 L21 17 L21 21 L19 22.5 L17 21 Z" fill="#080808"/>
+        </svg>
+        <div class="logo__text">
+          <span class="logo__title">SPARK SPHERE</span>
+          <span class="logo__sub">TECHNOLOGIES</span>
+        </div>
+      </a>
+
+      <!-- Nav -->
+      <nav class="nav" id="mainNav" aria-label="Основная навигация">
+        <a href="#about" class="nav__link nav-link" data-ru="О компании" data-en="About" data-kz="Біз туралы">О компании</a>
+        <a href="#services" class="nav__link nav-link" data-ru="Услуги" data-en="Services" data-kz="Қызметтер">Услуги</a>
+        <a href="#products" class="nav__link nav-link" data-ru="Продукты" data-en="Products" data-kz="Өнімдер">Продукты</a>
+        <a href="#partners" class="nav__link nav-link" data-ru="Партнёры" data-en="Partners" data-kz="Серіктестер">Партнёры</a>
+        <a href="#team" class="nav__link nav-link" data-ru="Команда" data-en="Team" data-kz="Команда">Команда</a>
+        <a href="#contact" class="nav__link nav-link" data-ru="Контакты" data-en="Contacts" data-kz="Байланыс">Контакты</a>
+      </nav>
+
+      <!-- Lang + CTA -->
+      <div class="header__actions">
+        <div class="lang-switcher" id="langSwitcher" role="group" aria-label="Язык">
+          <button class="lang-btn active" data-lang="ru">RU</button>
+          <span class="lang-sep">/</span>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <span class="lang-sep">/</span>
+          <button class="lang-btn" data-lang="kz">KZ</button>
+        </div>
+        <a href="#contact" class="btn btn--filled btn--sm nav-link" data-ru="Связаться" data-en="Contact Us" data-kz="Хабарласу">Связаться</a>
+      </div>
+
+      <!-- Hamburger -->
+      <button class="hamburger" id="hamburger" aria-label="Меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Overlay -->
+  <div class="mobile-overlay" id="mobileOverlay" aria-hidden="true">
+    <div class="mobile-overlay__inner">
+      <nav class="mobile-nav" aria-label="Мобильное меню">
+        <a href="#about" class="mobile-nav__link nav-link" data-ru="О компании" data-en="About" data-kz="Біз туралы">О компании</a>
+        <a href="#services" class="mobile-nav__link nav-link" data-ru="Услуги" data-en="Services" data-kz="Қызметтер">Услуги</a>
+        <a href="#products" class="mobile-nav__link nav-link" data-ru="Продукты" data-en="Products" data-kz="Өнімдер">Продукты</a>
+        <a href="#partners" class="mobile-nav__link nav-link" data-ru="Партнёры" data-en="Partners" data-kz="Серіктестер">Партнёры</a>
+        <a href="#team" class="mobile-nav__link nav-link" data-ru="Команда" data-en="Team" data-kz="Команда">Команда</a>
+        <a href="#contact" class="mobile-nav__link nav-link" data-ru="Контакты" data-en="Contacts" data-kz="Байланыс">Контакты</a>
+      </nav>
+      <div class="mobile-overlay__lang">
+        <button class="lang-btn active" data-lang="ru">RU</button>
+        <span class="lang-sep">/</span>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <span class="lang-sep">/</span>
+        <button class="lang-btn" data-lang="kz">KZ</button>
+      </div>
+      <a href="#contact" class="btn btn--filled nav-link mobile-cta" data-ru="Связаться" data-en="Contact Us" data-kz="Хабарласу">Связаться</a>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ═══════════════════════════════════════ HERO ═══════════════════════════════════════ -->
+    <section class="hero" id="hero">
+      <div class="hero__video-wrap" aria-hidden="true">
+        <video class="hero__video" id="heroVideo" autoplay muted playsinline preload="metadata">
+          <source src="video/IMG_6045.MP4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="hero__three" id="heroThree" aria-hidden="true"></div>
+      <!-- SVG Circuit Grid Background -->
+      <div class="hero__circuit" aria-hidden="true">
+        <svg id="circuitSvg" width="100%" height="100%" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Horizontal lines -->
+          <line class="circuit-line" x1="0" y1="150" x2="1440" y2="150" stroke="#22c55e" stroke-width="0.4" stroke-opacity="0.25"/>
+          <line class="circuit-line" x1="0" y1="300" x2="1440" y2="300" stroke="#22c55e" stroke-width="0.4" stroke-opacity="0.15"/>
+          <line class="circuit-line" x1="0" y1="450" x2="1440" y2="450" stroke="#22c55e" stroke-width="0.4" stroke-opacity="0.25"/>
+          <line class="circuit-line" x1="0" y1="600" x2="1440" y2="600" stroke="#22c55e" stroke-width="0.4" stroke-opacity="0.15"/>
+          <line class="circuit-line" x1="0" y1="750" x2="1440" y2="750" stroke="#22c55e" stroke-width="0.4" stroke-opacity="0.1"/>
+          <!-- Vertical lines -->
+          <line class="circuit-line" x1="240" y1="0" x2="240" y2="900" stroke="#22c55e" stroke-width="0.4" stroke-opacity="0.15"/>
+          <line class="circuit-line" x1="480" y1="0" x2="480" y2="900" stroke="#22c55e" stroke-width="0.4" stroke-opacity="0.25"/>
+          <line class="circuit-line" x1="720" y1="0" x2="720" y2="900" stroke="#22c55e" stroke-width="0.4" stroke-opacity="0.15"/>
+          <line class="circuit-line" x1="960" y1="0" x2="960" y2="900" stroke="#22c55e" stroke-width="0.4" stroke-opacity="0.25"/>
+          <line class="circuit-line" x1="1200" y1="0" x2="1200" y2="900" stroke="#22c55e" stroke-width="0.4" stroke-opacity="0.15"/>
+          <!-- Circuit paths -->
+          <path class="circuit-path" d="M0,450 H200 L260,390 H480 L540,450 H720 L780,390 H960 L1020,450 H1200 L1260,390 H1440" stroke="#22c55e" stroke-width="0.8" stroke-opacity="0.4"/>
+          <path class="circuit-path" d="M240,0 V120 L300,180 V300 L360,360 V450 L300,510 V630 L240,690 V900" stroke="#22c55e" stroke-width="0.8" stroke-opacity="0.3"/>
+          <path class="circuit-path" d="M960,0 V80 L900,140 V300 L840,360 V450 L900,510 V660 L960,720 V900" stroke="#22c55e" stroke-width="0.8" stroke-opacity="0.3"/>
+          <!-- Nodes -->
+          <circle cx="480" cy="450" r="3" fill="#22c55e" fill-opacity="0.5"/>
+          <circle cx="720" cy="450" r="3" fill="#22c55e" fill-opacity="0.5"/>
+          <circle cx="960" cy="450" r="3" fill="#22c55e" fill-opacity="0.5"/>
+          <circle cx="240" cy="300" r="2" fill="#22c55e" fill-opacity="0.4"/>
+          <circle cx="240" cy="600" r="2" fill="#22c55e" fill-opacity="0.4"/>
+          <circle cx="960" cy="300" r="2" fill="#22c55e" fill-opacity="0.4"/>
+          <circle cx="960" cy="600" r="2" fill="#22c55e" fill-opacity="0.4"/>
+          <!-- Data flow dots animated via CSS -->
+          <circle class="data-dot" cx="0" cy="450" r="2.5" fill="#22c55e"/>
+          <circle class="data-dot-2" cx="240" cy="0" r="2.5" fill="#22c55e"/>
+        </svg>
+      </div>
+
+      <!-- Radial glow -->
+      <div class="hero__glow" aria-hidden="true"></div>
+
+      <div class="hero__content container">
+        <div class="hero__badge gsap-fade">
+          <span class="badge__pulse"></span>
+          <span class="badge__text" data-ru="ИНЖЕНЕРНЫЕ РЕШЕНИЯ · КАЗАХСТАН" data-en="ENGINEERING SOLUTIONS · KAZAKHSTAN" data-kz="ИНЖЕНЕРЛІК ШЕШІМДЕР · ҚАЗАҚСТАН">ИНЖЕНЕРНЫЕ РЕШЕНИЯ · КАЗАХСТАН</span>
+        </div>
+
+        <h1 class="hero__title">
+          <span class="gsap-fade hero__title-line">Технологии,</span>
+          <span class="gsap-fade hero__title-line">которые <em class="accent">движут</em></span>
+          <span class="gsap-fade hero__title-line">промышленность</span>
+        </h1>
+
+        <p class="hero__desc gsap-fade" data-ru="Комплексная автоматизация, системная интеграция и промышленный IoT для предприятий Казахстана и Центральной Азии." data-en="Comprehensive automation, system integration and industrial IoT for enterprises in Kazakhstan and Central Asia." data-kz="Қазақстан мен Орталық Азия кәсіпорындары үшін кешенді автоматтандыру, жүйелік интеграция және өнеркәсіптік IoT.">
+          Комплексная автоматизация, системная интеграция и промышленный IoT для предприятий Казахстана и Центральной Азии.
+        </p>
+
+        <div class="hero__actions gsap-fade">
+          <a href="#contact" class="btn btn--filled nav-link" data-ru="Получить консультацию" data-en="Get Consultation" data-kz="Кеңес алу">Получить консультацию</a>
+          <a href="#services" class="btn btn--ghost nav-link" data-ru="Наши решения" data-en="Our Solutions" data-kz="Біздің шешімдер">Наши решения</a>
+        </div>
+      </div>
+
+      <div class="hero__scroll-hint" aria-hidden="true">
+        <div class="scroll-line"></div>
+        <span>scroll</span>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ ABOUT ═══════════════════════════════════════ -->
+    <section class="about section" id="about">
+      <div class="about__inner container">
+        <div class="about__left">
+          <div class="section-label gsap-reveal" data-ru="О КОМПАНИИ" data-en="ABOUT" data-kz="БІЗ ТУРАЛЫ">О КОМПАНИИ</div>
+          <h2 class="section-title gsap-reveal" data-ru="Более 10 лет в промышленной автоматизации" data-en="Over 10 years in industrial automation" data-kz="Өнеркәсіптік автоматтандыруда 10 жылдан астам">Более 10 лет в промышленной автоматизации</h2>
+          <p class="about__text gsap-reveal" data-ru="ТОО «Спарк Сфир Технолоджис» — казахстанская инжиниринговая компания, специализирующаяся на разработке и внедрении высокотехнологичных решений для нефтегазовой, горнодобывающей и производственной отраслей." data-en="Spark Sphere Technologies is a Kazakhstani engineering company specializing in developing and implementing high-tech solutions for oil &amp; gas, mining, and manufacturing industries." data-kz="«Спарк Сфир Технолоджис» ЖШС — мұнай-газ, тау-кен және өндіруші салалар үшін жоғары технологиялық шешімдерді әзірлеу мен енгізуге маманданған қазақстандық инжиниринг компаниясы.">
+            ТОО «Спарк Сфир Технолоджис» — казахстанская инжиниринговая компания, специализирующаяся на разработке и внедрении высокотехнологичных решений для нефтегазовой, горнодобывающей и производственной отраслей.
+          </p>
+          <p class="about__text gsap-reveal" data-ru="Мы объединяем опыт инженеров мирового класса с глубоким знанием местной промышленной специфики, обеспечивая надёжные результаты для каждого проекта." data-en="We combine the experience of world-class engineers with deep knowledge of local industrial specifics, delivering reliable results for every project." data-kz="Біз дүниежүзілік деңгейдегі инженерлердің тәжірибесін жергілікті өнеркәсіп ерекшеліктерін терең білумен ұштастырып, әрбір жоба үшін сенімді нәтижелер қамтамасыз етеміз.">
+            Мы объединяем опыт инженеров мирового класса с глубоким знанием местной промышленной специфики, обеспечивая надёжные результаты для каждого проекта.
+          </p>
+          <a href="#contact" class="btn btn--outline gsap-reveal nav-link" data-ru="Узнать больше" data-en="Learn more" data-kz="Көбірек білу">Узнать больше</a>
+        </div>
+
+        <div class="about__right">
+          <div class="about-panel gsap-reveal">
+            <div class="about-panel__top">
+              <span class="about-panel__eyebrow">INDUSTRIAL INSIGHT</span>
+              <h3 class="about-panel__title">Результаты, подтверждённые практикой</h3>
+              <p class="about-panel__text">Мы работаем на стыке инженерии, автоматизации и цифровых платформ, где критичны сроки, безопасность и точность внедрения.</p>
+            </div>
+
+            <div class="about-kpi">
+              <div class="about-kpi__label" data-ru="проектов под SLA" data-en="projects under SLA" data-kz="SLA аясындағы жобалар">проектов под SLA</div>
+              <div class="about-kpi__value"><span class="counter" data-target="98" data-suffix="%">0</span></div>
+              <div class="about-kpi__line"></div>
+            </div>
+
+            <div class="about-metrics">
+              <article class="about-metric">
+                <div class="about-metric__value"><span class="counter" data-target="10" data-suffix="+">0</span></div>
+                <div class="about-metric__label" data-ru="лет экспертизы" data-en="years of expertise" data-kz="сараптама жылдары">лет экспертизы</div>
+              </article>
+              <article class="about-metric">
+                <div class="about-metric__value"><span class="counter" data-target="150" data-suffix="+">0</span></div>
+                <div class="about-metric__label" data-ru="реализованных проектов" data-en="projects delivered" data-kz="жоба жүзеге асырылды">реализованных проектов</div>
+              </article>
+              <article class="about-metric">
+                <div class="about-metric__value"><span class="counter" data-target="50" data-suffix="+">0</span></div>
+                <div class="about-metric__label" data-ru="B2B-клиентов" data-en="B2B clients" data-kz="B2B клиенттер">B2B-клиентов</div>
+              </article>
+              <article class="about-metric">
+                <div class="about-metric__value"><span class="counter" data-target="24" data-suffix="/7">0</span></div>
+                <div class="about-metric__label" data-ru="инженерная поддержка" data-en="engineering support" data-kz="инженерлік қолдау">инженерная поддержка</div>
+              </article>
+            </div>
+
+            <blockquote class="about-panel__quote">
+              «Фокусируемся не на презентациях, а на стабильной работе ваших производственных систем».
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ SERVICES ═══════════════════════════════════════ -->
+    <section class="services section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label gsap-reveal" data-ru="УСЛУГИ" data-en="SERVICES" data-kz="ҚЫЗМЕТТЕР">УСЛУГИ</div>
+          <h2 class="section-title gsap-reveal" data-ru="Комплексные инженерные решения" data-en="Comprehensive Engineering Solutions" data-kz="Кешенді инженерлік шешімдер">Комплексные инженерные решения</h2>
+        </div>
+
+        <div class="services__grid">
+
+          <div class="service-card gsap-reveal">
+            <div class="service-card__icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="10" height="10" rx="1" stroke="#22c55e" stroke-width="1.5"/><rect x="18" y="4" width="10" height="10" rx="1" stroke="#22c55e" stroke-width="1.5"/><rect x="4" y="18" width="10" height="10" rx="1" stroke="#22c55e" stroke-width="1.5"/><path d="M23 18V28M18 23H28" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="service-card__title" data-ru="Промышленная автоматизация" data-en="Industrial Automation" data-kz="Өнеркәсіптік автоматтандыру">Промышленная автоматизация</h3>
+            <p class="service-card__desc" data-ru="Проектирование и внедрение SCADA, DCS, PLC-систем управления для непрерывных и дискретных производств." data-en="Design and implementation of SCADA, DCS, PLC control systems for continuous and discrete manufacturing." data-kz="Үздіксіз және дискретті өндіріс үшін SCADA, DCS, PLC басқару жүйелерін жобалау және енгізу.">Проектирование и внедрение SCADA, DCS, PLC-систем управления для непрерывных и дискретных производств.</p>
+            <a href="#contact" class="service-card__link nav-link" data-ru="Подробнее →" data-en="Learn more →" data-kz="Толығырақ →">Подробнее →</a>
+          </div>
+
+          <div class="service-card gsap-reveal">
+            <div class="service-card__icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="4" stroke="#22c55e" stroke-width="1.5"/><circle cx="16" cy="16" r="10" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M16 2V6M16 26V30M2 16H6M26 16H30" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="service-card__title" data-ru="Системная интеграция" data-en="System Integration" data-kz="Жүйелік интеграция">Системная интеграция</h3>
+            <p class="service-card__desc" data-ru="Объединение разнородного оборудования и ПО в единую инфраструктуру с централизованным мониторингом." data-en="Combining heterogeneous equipment and software into a unified infrastructure with centralized monitoring." data-kz="Гетерогенді жабдықтар мен бағдарламалық жасақтаманы орталықтандырылған мониторингпен бірыңғай инфрақұрылымға біріктіру.">Объединение разнородного оборудования и ПО в единую инфраструктуру с централизованным мониторингом.</p>
+            <a href="#contact" class="service-card__link nav-link" data-ru="Подробнее →" data-en="Learn more →" data-kz="Толығырақ →">Подробнее →</a>
+          </div>
+
+          <div class="service-card gsap-reveal">
+            <div class="service-card__icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M4 8h24M4 16h24M4 24h16" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round"/><circle cx="26" cy="24" r="4" stroke="#22c55e" stroke-width="1.5"/><circle cx="26" cy="24" r="1.5" fill="#22c55e"/></svg>
+            </div>
+            <h3 class="service-card__title" data-ru="Промышленный IoT" data-en="Industrial IoT" data-kz="Өнеркәсіптік IoT">Промышленный IoT</h3>
+            <p class="service-card__desc" data-ru="Разработка IIoT-платформ для сбора, передачи и анализа данных с промышленного оборудования в реальном времени." data-en="Development of IIoT platforms for collecting, transmitting, and analyzing data from industrial equipment in real time." data-kz="Өнеркәсіптік жабдықтардан нақты уақытта деректерді жинауға, тасымалдауға және талдауға арналған IIoT платформаларын әзірлеу.">Разработка IIoT-платформ для сбора, передачи и анализа данных с промышленного оборудования в реальном времени.</p>
+            <a href="#contact" class="service-card__link nav-link" data-ru="Подробнее →" data-en="Learn more →" data-kz="Толығырақ →">Подробнее →</a>
+          </div>
+
+          <div class="service-card gsap-reveal">
+            <div class="service-card__icon">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M6 26L26 6M6 6l5 5M21 21l5 5" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round"/><rect x="2" y="2" width="8" height="8" rx="1.5" stroke="#22c55e" stroke-width="1.5"/><rect x="22" y="22" width="8" height="8" rx="1.5" stroke="#22c55e" stroke-width="1.5"/></svg>
+            </div>
+            <h3 class="service-card__title" data-ru="Инжиниринг и проектирование" data-en="Engineering & Design" data-kz="Инжиниринг және жобалау">Инжиниринг и проектирование</h3>
+            <p class="service-card__desc" data-ru="Полный цикл инженерного проектирования: от концепции до рабочей документации по стандартам ГОСТ, IEC и API." data-en="Full engineering design cycle: from concept to working documentation per GOST, IEC, and API standards." data-kz="Толық инженерлік жобалау циклі: тұжырымдамадан МЕСТ, IEC және API стандарттарына сәйкес жұмыс құжаттамасына дейін.">Полный цикл инженерного проектирования: от концепции до рабочей документации по стандартам ГОСТ, IEC и API.</p>
+            <a href="#contact" class="service-card__link nav-link" data-ru="Подробнее →" data-en="Learn more →" data-kz="Толығырақ →">Подробнее →</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ SHOWCASE ═══════════════════════════════════════ -->
+    <section class="showcase section" id="showcase">
+      <div class="container">
+        <div class="showcase__inner">
+          <div class="showcase__content">
+            <div class="section-label gsap-reveal" data-ru="ФИРМЕННЫЙ СТИЛЬ" data-en="BRAND STYLE" data-kz="БРЕНДТІК СТИЛЬ">ФИРМЕННЫЙ СТИЛЬ</div>
+            <h2 class="section-title gsap-reveal" data-ru="Инженерный комбинезон Spark Sphere" data-en="Spark Sphere engineering uniform" data-kz="Spark Sphere инженерлік комбинезоны">Инженерный комбинезон Spark Sphere</h2>
+            <p class="showcase__text gsap-reveal" data-ru="Надёжный и функциональный элемент нашей полевой культуры: продуманный крой, износостойкие материалы и единый технологичный стиль команды." data-en="A reliable and functional part of our field culture: practical tailoring, durable materials, and a unified high-tech team style." data-kz="Далалық мәдениетіміздің сенімді және функционалды бөлігі: ыңғайлы пішім, төзімді материалдар және команданың бірыңғай технологиялық стилі.">
+              Надёжный и функциональный элемент нашей полевой культуры: продуманный крой, износостойкие материалы и единый технологичный стиль команды.
+            </p>
+          </div>
+          <div class="showcase__media gsap-reveal">
+            <video class="showcase__video" id="showcaseVideo" muted playsinline preload="metadata">
+              <source src="video/clothes.MOV" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ WHY ═══════════════════════════════════════ -->
+    <section class="why section" id="why">
+      <div class="why__bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label gsap-reveal" data-ru="ПОЧЕМУ МЫ" data-en="WHY US" data-kz="НЕГЕ БІЗ">ПОЧЕМУ МЫ</div>
+          <h2 class="section-title gsap-reveal" data-ru="Преимущества работы с нами" data-en="Advantages of working with us" data-kz="Бізбен жұмыс істеудің артықшылықтары">Преимущества работы с нами</h2>
+        </div>
+        <div class="why__grid">
+
+          <div class="why-item gsap-reveal">
+            <div class="why-item__icon">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M4 11L9 16L18 6" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="why-item__body">
+              <h4 class="why-item__title" data-ru="Казахстанская экспертиза" data-en="Kazakhstani Expertise" data-kz="Қазақстандық сараптама">Казахстанская экспертиза</h4>
+              <p class="why-item__text" data-ru="Глубокое понимание местного законодательства, нормативов и специфики промышленных объектов страны." data-en="Deep understanding of local legislation, regulations, and specifics of the country's industrial facilities." data-kz="Жергілікті заңнама, нормативтер және елдің өнеркәсіптік нысандары ерекшеліктерін терең түсіну.">Глубокое понимание местного законодательства, нормативов и специфики промышленных объектов страны.</p>
+            </div>
+          </div>
+
+          <div class="why-item gsap-reveal">
+            <div class="why-item__icon">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M4 11L9 16L18 6" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="why-item__body">
+              <h4 class="why-item__title" data-ru="Команда мирового класса" data-en="World-Class Team" data-kz="Әлемдік деңгейдегі команда">Команда мирового класса</h4>
+              <p class="why-item__text" data-ru="Сертифицированные инженеры с международным опытом в ведущих промышленных проектах." data-en="Certified engineers with international experience in leading industrial projects." data-kz="Жетекші өнеркәсіптік жобаларда халықаралық тәжірибесі бар сертификатталған инженерлер.">Сертифицированные инженеры с международным опытом в ведущих промышленных проектах.</p>
+            </div>
+          </div>
+
+          <div class="why-item gsap-reveal">
+            <div class="why-item__icon">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M4 11L9 16L18 6" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="why-item__body">
+              <h4 class="why-item__title" data-ru="Полный жизненный цикл" data-en="Full Lifecycle Support" data-kz="Толық өмірлік цикл қолдауы">Полный жизненный цикл</h4>
+              <p class="why-item__text" data-ru="От ТЭО и проектирования до монтажа, пусконаладки и долгосрочного технического обслуживания." data-en="From feasibility studies and design to installation, commissioning, and long-term maintenance." data-kz="Техникалық-экономикалық негіздемеден жобалауға, монтажға, іске қосуға және ұзақ мерзімді қызмет көрсетуге дейін.">От ТЭО и проектирования до монтажа, пусконаладки и долгосрочного технического обслуживания.</p>
+            </div>
+          </div>
+
+          <div class="why-item gsap-reveal">
+            <div class="why-item__icon">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M4 11L9 16L18 6" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="why-item__body">
+              <h4 class="why-item__title" data-ru="Международные стандарты" data-en="International Standards" data-kz="Халықаралық стандарттар">Международные стандарты</h4>
+              <p class="why-item__text" data-ru="Работаем в соответствии с ISO 9001, IEC 61511, ISA-95 и другими ведущими отраслевыми стандартами." data-en="We work in accordance with ISO 9001, IEC 61511, ISA-95, and other leading industry standards." data-kz="ISO 9001, IEC 61511, ISA-95 және басқа жетекші салалық стандарттарға сәйкес жұмыс істейміз.">Работаем в соответствии с ISO 9001, IEC 61511, ISA-95 и другими ведущими отраслевыми стандартами.</p>
+            </div>
+          </div>
+
+          <div class="why-item gsap-reveal">
+            <div class="why-item__icon">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M4 11L9 16L18 6" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="why-item__body">
+              <h4 class="why-item__title" data-ru="Поддержка 24/7" data-en="24/7 Support" data-kz="24/7 қолдауы">Поддержка 24/7</h4>
+              <p class="why-item__text" data-ru="Круглосуточная техническая поддержка и оперативное реагирование на критичные инциденты." data-en="Round-the-clock technical support and rapid response to critical incidents." data-kz="Тәулік бойы техникалық қолдау және маңызды оқиғаларға жедел ден қою.">Круглосуточная техническая поддержка и оперативное реагирование на критичные инциденты.</p>
+            </div>
+          </div>
+
+          <div class="why-item gsap-reveal">
+            <div class="why-item__icon">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M4 11L9 16L18 6" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="why-item__body">
+              <h4 class="why-item__title" data-ru="Гарантированный результат" data-en="Guaranteed Result" data-kz="Кепілдендірілген нәтиже">Гарантированный результат</h4>
+              <p class="why-item__text" data-ru="Чёткие KPI и SLA в каждом контракте. Несём ответственность за сроки, бюджет и качество." data-en="Clear KPIs and SLAs in every contract. We are responsible for deadlines, budget, and quality." data-kz="Әрбір шартта нақты KPI мен SLA. Мерзімдер, бюджет және сапа үшін жауаптымыз.">Чёткие KPI и SLA в каждом контракте. Несём ответственность за сроки, бюджет и качество.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ PRODUCTS ═══════════════════════════════════════ -->
+    <section class="products section" id="products">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label gsap-reveal" data-ru="ПРОДУКТЫ" data-en="PRODUCTS" data-kz="ӨНІМДЕР">ПРОДУКТЫ</div>
+          <h2 class="section-title gsap-reveal" data-ru="Собственные разработки" data-en="Proprietary Developments" data-kz="Меншікті әзірлемелер">Собственные разработки</h2>
+        </div>
+
+        <div class="products__grid">
+
+          <div class="product-card gsap-reveal">
+            <div class="product-card__stripe"></div>
+            <div class="product-card__tag" data-ru="SCADA" data-en="SCADA" data-kz="SCADA">SCADA</div>
+            <h3 class="product-card__name" data-ru="SparkVision Pro" data-en="SparkVision Pro" data-kz="SparkVision Pro">SparkVision Pro</h3>
+            <p class="product-card__desc" data-ru="Промышленная SCADA-система с поддержкой OPC UA, Modbus и более 200 протоколов." data-en="Industrial SCADA system supporting OPC UA, Modbus, and 200+ protocols." data-kz="OPC UA, Modbus және 200-ден астам хаттаманы қолдайтын өнеркәсіптік SCADA жүйесі.">Промышленная SCADA-система с поддержкой OPC UA, Modbus и более 200 протоколов.</p>
+            <div class="product-card__year">2019</div>
+          </div>
+
+          <div class="product-card gsap-reveal">
+            <div class="product-card__stripe"></div>
+            <div class="product-card__tag" data-ru="IoT Platform" data-en="IoT Platform" data-kz="IoT Платформа">IoT Platform</div>
+            <h3 class="product-card__name" data-ru="SparkEdge" data-en="SparkEdge" data-kz="SparkEdge">SparkEdge</h3>
+            <p class="product-card__desc" data-ru="Edge-вычислительная платформа для промышленного IoT с предобработкой данных на месте." data-en="Edge computing platform for industrial IoT with on-site data preprocessing." data-kz="Орын бойынша деректерді алдын ала өңдейтін өнеркәсіптік IoT үшін шеткі есептеу платформасы.">Edge-вычислительная платформа для промышленного IoT с предобработкой данных на месте.</p>
+            <div class="product-card__year">2021</div>
+          </div>
+
+          <div class="product-card gsap-reveal">
+            <div class="product-card__stripe"></div>
+            <div class="product-card__tag" data-ru="Analytics" data-en="Analytics" data-kz="Аналитика">Analytics</div>
+            <h3 class="product-card__name" data-ru="SparkInsight" data-en="SparkInsight" data-kz="SparkInsight">SparkInsight</h3>
+            <p class="product-card__desc" data-ru="ML-аналитика временных рядов для предиктивного обслуживания оборудования." data-en="ML time-series analytics for predictive equipment maintenance." data-kz="Жабдықтарды болжамды техникалық қызмет көрсету үшін уақыт қатарларын ML аналитикасы.">ML-аналитика временных рядов для предиктивного обслуживания оборудования.</p>
+            <div class="product-card__year">2022</div>
+          </div>
+
+          <div class="product-card gsap-reveal">
+            <div class="product-card__stripe"></div>
+            <div class="product-card__tag" data-ru="Safety" data-en="Safety" data-kz="Қауіпсіздік">Safety</div>
+            <h3 class="product-card__name" data-ru="SparkSafe SIL" data-en="SparkSafe SIL" data-kz="SparkSafe SIL">SparkSafe SIL</h3>
+            <p class="product-card__desc" data-ru="Система безопасности SIL 2/3 для критически важных производственных процессов." data-en="SIL 2/3 safety system for critical production processes." data-kz="Маңызды өндіріс процестері үшін SIL 2/3 қауіпсіздік жүйесі.">Система безопасности SIL 2/3 для критически важных производственных процессов.</p>
+            <div class="product-card__year">2020</div>
+          </div>
+
+          <div class="product-card gsap-reveal">
+            <div class="product-card__stripe"></div>
+            <div class="product-card__tag" data-ru="Digital Twin" data-en="Digital Twin" data-kz="Цифрлық егіз">Digital Twin</div>
+            <h3 class="product-card__name" data-ru="SparkTwin" data-en="SparkTwin" data-kz="SparkTwin">SparkTwin</h3>
+            <p class="product-card__desc" data-ru="Цифровой двойник производственных активов для оптимизации и симуляции." data-en="Digital twin of production assets for optimization and simulation." data-kz="Оңтайландыру және модельдеу үшін өндіріс активтерінің цифрлық егізі.">Цифровой двойник производственных активов для оптимизации и симуляции.</p>
+            <div class="product-card__year">2023</div>
+          </div>
+
+          <div class="product-card gsap-reveal">
+            <div class="product-card__stripe"></div>
+            <div class="product-card__tag" data-ru="MES" data-en="MES" data-kz="MES">MES</div>
+            <h3 class="product-card__name" data-ru="SparkMES" data-en="SparkMES" data-kz="SparkMES">SparkMES</h3>
+            <p class="product-card__desc" data-ru="Система управления производством с интеграцией ERP и цеховой автоматикой." data-en="Manufacturing execution system with ERP integration and shop-floor automation." data-kz="ERP интеграциясы және цех автоматикасы бар өндірісті басқару жүйесі.">Система управления производством с интеграцией ERP и цеховой автоматикой.</p>
+            <div class="product-card__year">2024</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ PARTNERS ═══════════════════════════════════════ -->
+    <section class="partners section" id="partners">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label gsap-reveal" data-ru="ПАРТНЁРЫ" data-en="PARTNERS" data-kz="СЕРІКТЕСТЕР">ПАРТНЁРЫ</div>
+          <h2 class="section-title gsap-reveal" data-ru="Нам доверяют лидеры отрасли" data-en="Industry leaders trust us" data-kz="Сала көшбасшылары бізге сенеді">Нам доверяют лидеры отрасли</h2>
+        </div>
+      </div>
+
+      <div class="marquee-wrapper">
+        <!-- Forward marquee -->
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee__track marquee__track--fwd">
+            <div class="marquee__item"><span>KazMunayGas</span></div>
+            <div class="marquee__item"><span>Kazatomprom</span></div>
+            <div class="marquee__item"><span>ArcelorMittal</span></div>
+            <div class="marquee__item"><span>ERG Group</span></div>
+            <div class="marquee__item"><span>Tengizchevroil</span></div>
+            <div class="marquee__item"><span>Karachaganak</span></div>
+            <div class="marquee__item"><span>Siemens</span></div>
+            <div class="marquee__item"><span>Schneider Electric</span></div>
+            <!-- Duplicate for seamless loop -->
+            <div class="marquee__item"><span>KazMunayGas</span></div>
+            <div class="marquee__item"><span>Kazatomprom</span></div>
+            <div class="marquee__item"><span>ArcelorMittal</span></div>
+            <div class="marquee__item"><span>ERG Group</span></div>
+            <div class="marquee__item"><span>Tengizchevroil</span></div>
+            <div class="marquee__item"><span>Karachaganak</span></div>
+            <div class="marquee__item"><span>Siemens</span></div>
+            <div class="marquee__item"><span>Schneider Electric</span></div>
+            <div class="marquee__item"><span>CNPC Kazakhstan</span></div>
+          </div>
+        </div>
+
+        <!-- Reverse marquee -->
+        <div class="marquee marquee--reverse" aria-hidden="true">
+          <div class="marquee__track marquee__track--rev">
+            <div class="marquee__item"><span>ABB</span></div>
+            <div class="marquee__item"><span>Honeywell</span></div>
+            <div class="marquee__item"><span>Emerson</span></div>
+            <div class="marquee__item"><span>Yokogawa</span></div>
+            <div class="marquee__item"><span>Rockwell Automation</span></div>
+            <div class="marquee__item"><span>National Instruments</span></div>
+            <div class="marquee__item"><span>Endress+Hauser</span></div>
+            <div class="marquee__item"><span>Pilz</span></div>
+            <!-- Duplicate -->
+            <div class="marquee__item"><span>ABB</span></div>
+            <div class="marquee__item"><span>Honeywell</span></div>
+            <div class="marquee__item"><span>Emerson</span></div>
+            <div class="marquee__item"><span>Yokogawa</span></div>
+            <div class="marquee__item"><span>Rockwell Automation</span></div>
+            <div class="marquee__item"><span>National Instruments</span></div>
+            <div class="marquee__item"><span>Endress+Hauser</span></div>
+            <div class="marquee__item"><span>Pilz</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ TEAM ═══════════════════════════════════════ -->
+    <section class="team section" id="team">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label gsap-reveal" data-ru="КОМАНДА" data-en="TEAM" data-kz="КОМАНДА">КОМАНДА</div>
+          <h2 class="section-title gsap-reveal" data-ru="Люди, которые создают результат" data-en="People who deliver results" data-kz="Нәтиже жасайтын адамдар">Люди, которые создают результат</h2>
+        </div>
+
+        <div class="team__grid">
+
+          <div class="team-card gsap-reveal">
+            <div class="team-card__head">
+              <div class="team-card__avatar">
+                <span>АС</span>
+              </div>
+              <div class="team-card__identity">
+                <h4 class="team-card__name" data-ru="Асель Сейткали" data-en="Assel Seitkali" data-kz="Әсел Сейтқали">Асель Сейткали</h4>
+                <p class="team-card__role" data-ru="Генеральный директор" data-en="Chief Executive Officer" data-kz="Бас директор">Генеральный директор</p>
+              </div>
+            </div>
+            <span class="team-card__tag">Leadership</span>
+          </div>
+
+          <div class="team-card gsap-reveal">
+            <div class="team-card__head">
+              <div class="team-card__avatar">
+                <span>ДН</span>
+              </div>
+              <div class="team-card__identity">
+                <h4 class="team-card__name" data-ru="Данияр Нурмагамбетов" data-en="Daniyar Nurmagambetov" data-kz="Данияр Нұрмағамбетов">Данияр Нурмагамбетов</h4>
+                <p class="team-card__role" data-ru="Технический директор" data-en="Chief Technology Officer" data-kz="Техникалық директор">Технический директор</p>
+              </div>
+            </div>
+            <span class="team-card__tag">Engineering</span>
+          </div>
+
+          <div class="team-card gsap-reveal">
+            <div class="team-card__head">
+              <div class="team-card__avatar">
+                <span>МА</span>
+              </div>
+              <div class="team-card__identity">
+                <h4 class="team-card__name" data-ru="Максим Артёмов" data-en="Maxim Artyomov" data-kz="Максим Артёмов">Максим Артёмов</h4>
+                <p class="team-card__role" data-ru="Главный инженер" data-en="Chief Engineer" data-kz="Бас инженер">Главный инженер</p>
+              </div>
+            </div>
+            <span class="team-card__tag">Automation</span>
+          </div>
+
+          <div class="team-card gsap-reveal">
+            <div class="team-card__head">
+              <div class="team-card__avatar">
+                <span>ЗК</span>
+              </div>
+              <div class="team-card__identity">
+                <h4 class="team-card__name" data-ru="Зарина Кожахметова" data-en="Zarina Kozhakhmetova" data-kz="Зарина Қожахметова">Зарина Кожахметова</h4>
+                <p class="team-card__role" data-ru="Директор по развитию" data-en="Business Development Director" data-kz="Даму директоры">Директор по развитию</p>
+              </div>
+            </div>
+            <span class="team-card__tag">Business</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ CONTACT ═══════════════════════════════════════ -->
+    <section class="contact section" id="contact">
+      <div class="container">
+        <div class="contact__inner">
+
+          <!-- Info side -->
+          <div class="contact__info">
+            <div class="section-label gsap-reveal" data-ru="КОНТАКТЫ" data-en="CONTACTS" data-kz="БАЙЛАНЫС">КОНТАКТЫ</div>
+            <h2 class="section-title gsap-reveal" data-ru="Начнём работать вместе" data-en="Let's work together" data-kz="Бірге жұмыс бастайық">Начнём работать вместе</h2>
+            <p class="contact__tagline gsap-reveal" data-ru="Расскажите нам о вашем проекте — мы подготовим коммерческое предложение в течение 2 рабочих дней." data-en="Tell us about your project — we'll prepare a commercial proposal within 2 business days." data-kz="Жобаңыз туралы айтыңыз — біз 2 жұмыс күні ішінде коммерциялық ұсыныс дайындаймыз.">Расскажите нам о вашем проекте — мы подготовим коммерческое предложение в течение 2 рабочих дней.</p>
+
+            <div class="contact__details">
+              <div class="contact__detail gsap-reveal">
+                <div class="contact__detail-icon">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 11a3 3 0 100-6 3 3 0 000 6z" stroke="#22c55e" stroke-width="1.4"/><path d="M10 2C6.686 2 4 4.686 4 8c0 4.314 6 10 6 10s6-5.686 6-10c0-3.314-2.686-6-6-6z" stroke="#22c55e" stroke-width="1.4"/></svg>
+                </div>
+                <div>
+                  <div class="contact__detail-label" data-ru="Адрес" data-en="Address" data-kz="Мекенжай">Адрес</div>
+                  <div class="contact__detail-val">г. Алматы, ул. Достык 89, оф. 412</div>
+                </div>
+              </div>
+              <div class="contact__detail gsap-reveal">
+                <div class="contact__detail-icon">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 5a1 1 0 011-1h12a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V5z" stroke="#22c55e" stroke-width="1.4"/><path d="M3 5l7 7 7-7" stroke="#22c55e" stroke-width="1.4"/></svg>
+                </div>
+                <div>
+                  <div class="contact__detail-label" data-ru="Email" data-en="Email" data-kz="Email">Email</div>
+                  <div class="contact__detail-val"><a href="mailto:info@sparksphere.kz">info@sparksphere.kz</a></div>
+                </div>
+              </div>
+              <div class="contact__detail gsap-reveal">
+                <div class="contact__detail-icon">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M2 4.5C2 3.672 2.672 3 3.5 3h2.043c.348 0 .644.243.708.585l.8 4c.068.34-.103.684-.418.832L5.1 9.2a11.048 11.048 0 005.7 5.7l.783-1.533c.148-.315.492-.486.832-.418l4 .8c.342.064.585.36.585.708V15.5c0 .828-.672 1.5-1.5 1.5h-1C7.268 17 3 12.732 3 7.5V6.5A2.5 2.5 0 012 4.5z" stroke="#22c55e" stroke-width="1.4"/></svg>
+                </div>
+                <div>
+                  <div class="contact__detail-label" data-ru="Телефон" data-en="Phone" data-kz="Телефон">Телефон</div>
+                  <div class="contact__detail-val"><a href="tel:+77273334455">+7 (727) 333-44-55</a></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form side -->
+          <div class="contact__form-wrap gsap-reveal">
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="contact-form__head">
+                <span class="contact-form__chip">REQUEST FORM</span>
+                <p class="contact-form__meta">Оставьте заявку и мы свяжемся с вами в ближайшее рабочее время.</p>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="fname" data-ru="Имя" data-en="Name" data-kz="Аты">Имя</label>
+                <input class="form-input" type="text" id="fname" name="name" required autocomplete="given-name" />
+                <span class="form-error" id="fnameErr">Введите имя</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="fphone" data-ru="Телефон" data-en="Phone" data-kz="Телефон">Телефон</label>
+                <input class="form-input" type="tel" id="fphone" name="phone" required autocomplete="tel" inputmode="numeric" value="+7 " />
+                <span class="form-error" id="fphoneErr">Введите корректный номер телефона</span>
+              </div>
+              <div class="form-group form-group--full">
+                <label class="form-label" for="fmsg" data-ru="Сообщение" data-en="Message" data-kz="Хабарлама">Сообщение</label>
+                <textarea class="form-input form-textarea" id="fmsg" name="message" rows="5"></textarea>
+              </div>
+              <button class="btn btn--filled btn--submit" type="submit" id="formSubmit">
+                <span class="btn-text" data-ru="Отправить заявку" data-en="Send Request" data-kz="Өтінім жіберу">Отправить заявку</span>
+                <svg class="btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </form>
+
+            <!-- Success state -->
+            <div class="form-success" id="formSuccess" aria-hidden="true">
+              <svg class="form-success__icon" width="64" height="64" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="30" stroke="#22c55e" stroke-width="2"/>
+                <path class="success-check" d="M18 32L28 42L46 22" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <h3 data-ru="Заявка отправлена!" data-en="Request sent!" data-kz="Өтінім жіберілді!">Заявка отправлена!</h3>
+              <p data-ru="Скоро свяжемся с вами." data-en="We'll contact you soon." data-kz="Жақында сізбен байланысамыз.">Скоро свяжемся с вами.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════ FOOTER ═══════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer__inner container">
+      <div class="footer__top">
+        <a href="#hero" class="logo nav-link" aria-label="Спарк Сфир Технолоджис">
+          <svg class="logo__hex" width="34" height="34" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="19,2 35,11 35,27 19,36 3,27 3,11" fill="none" stroke="#22c55e" stroke-width="1.5"/>
+            <polygon points="19,8 30,14.5 30,23.5 19,30 8,23.5 8,14.5" fill="rgba(34,197,94,0.08)" stroke="#22c55e" stroke-width="0.8"/>
+            <path d="M15 15 L19 12 L23 15 L23 23 L19 26 L15 23 Z" fill="#22c55e" opacity="0.9"/>
+            <path d="M17 17 L19 15.5 L21 17 L21 21 L19 22.5 L17 21 Z" fill="#080808"/>
+          </svg>
+          <div class="logo__text">
+            <span class="logo__title">SPARK SPHERE</span>
+            <span class="logo__sub">TECHNOLOGIES</span>
+          </div>
+        </a>
+
+        <nav class="footer__nav" aria-label="Footer navigation">
+          <a href="#about" class="footer__link nav-link" data-ru="О компании" data-en="About" data-kz="Біз туралы">О компании</a>
+          <a href="#services" class="footer__link nav-link" data-ru="Услуги" data-en="Services" data-kz="Қызметтер">Услуги</a>
+          <a href="#products" class="footer__link nav-link" data-ru="Продукты" data-en="Products" data-kz="Өнімдер">Продукты</a>
+          <a href="#partners" class="footer__link nav-link" data-ru="Партнёры" data-en="Partners" data-kz="Серіктестер">Партнёры</a>
+          <a href="#team" class="footer__link nav-link" data-ru="Команда" data-en="Team" data-kz="Команда">Команда</a>
+          <a href="#contact" class="footer__link nav-link" data-ru="Контакты" data-en="Contacts" data-kz="Байланыс">Контакты</a>
+        </nav>
+
+        <div class="footer__contacts">
+          <a href="mailto:info@sparksphere.kz" class="footer__contact-link">info@sparksphere.kz</a>
+          <a href="tel:+77273334455" class="footer__contact-link">+7 (727) 333-44-55</a>
+          <span class="footer__addr">г. Алматы, ул. Достык 89</span>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span class="footer__copy" data-ru="© 2024 ТОО «Спарк Сфир Технолоджис». Все права защищены." data-en="© 2024 Spark Sphere Technologies LLP. All rights reserved." data-kz="© 2024 «Спарк Сфир Технолоджис» ЖШС. Барлық құқықтар қорғалған.">© 2024 ТОО «Спарк Сфир Технолоджис». Все права защищены.</span>
+        <span class="footer__made">Алматы, Казахстан</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
